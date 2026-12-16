@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReefPulse — Reef Stress Simulator (UN SDG 14)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ReefPulse</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary ReefPulse Pages">
+        <a href="index.html" class="nav-link">Home &amp; Problem</a>
+        <a href="simulator.html" class="nav-link active">Reef Simulator</a>
+        <a href="calculator.html" class="nav-link">Waste Calculator</a>
+        <a href="habits.html" class="nav-link">Daily Habits</a>
+        <a href="pledge.html" class="nav-link">Take the Pledge</a>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-pressed="false" onclick="toggleTheme()">
+          🌙 Dark Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-kicker">Interactive Lab</div>
+        <h2 class="section-title">Singapore Reef Stress Simulator</h2>
+        <p class="section-subtitle">
+          Pick a local hotspot preset or drag the three sliders to watch how heat, acidity, and coastal plastic/runoff
+          transform the reef scene and reef health score.
+        </p>
+      </div>
+
+      <!-- Local Reef Hotspots & Scenario Presets -->
+      <div class="preset-row" role="group" aria-label="Local Reef Hotspots and Scenario Presets">
+        <button type="button" class="preset-btn active" id="preset-sisters" onclick="applyPreset('sisters')">
+          Sisters' Islands Protected Reef
+        </button>
+        <button type="button" class="preset-btn" id="preset-strait" onclick="applyPreset('strait')">
+          Current Singapore Strait
+        </button>
+        <button type="button" class="preset-btn" id="preset-2050" onclick="applyPreset('future2050')">
+          2050 High-Heat Stress
+        </button>
+      </div>
+
+      <div class="sim-layout">
+        <!-- SVG Reef Stage -->
+        <div class="reef-stage">
+          <svg id="reef-svg" viewBox="0 0 640 360" role="img" aria-label="Dynamic Singapore coral reef illustration">
+            <polygon points="90,0 160,0 230,360 120,360" fill="rgba(144, 224, 239, 0.08)" />
+            <polygon points="310,0 390,0 470,360 350,360" fill="rgba(144, 224, 239, 0.06)" />
+
+            <path d="M0,305 Q160,285 320,308 T640,298 L640,360 L0,360 Z" fill="#d9c39e" />
+
+            <!-- Algae overgrowth layer -->
+            <g id="algae-layer" class="algae-layer" opacity="0.15">
+              <path d="M70,302 Q60,265 78,245 Q90,270 84,302 Z" fill="#22c55e" />
+              <path d="M92,304 Q88,255 105,235 Q115,265 105,304 Z" fill="#16a34a" />
+              <path d="M475,302 Q465,260 485,238 Q498,268 488,302 Z" fill="#22c55e" />
+              <path d="M500,304 Q496,250 515,230 Q526,262 512,304 Z" fill="#15803d" />
+            </g>
+
+            <!-- Coral colonies -->
+            <g id="coral-left" class="coral-part" fill="#ff6b6b">
+              <path
+                d="M120,305 L120,235 C120,222 104,222 104,235 L104,262 L90,262 C78,262 78,278 90,278 L108,278 L108,250 C108,242 128,242 128,250 L128,275 L146,275 C158,275 158,290 146,290 L132,290 L132,305 Z" />
+            </g>
+
+            <g id="coral-center" class="coral-part" fill="#ff8e72">
+              <path d="M270,308 C270,262 365,262 365,308 Z" />
+              <path d="M286,282 Q318,268 350,282" fill="none" stroke="#072238" stroke-width="2" stroke-opacity="0.25" />
+              <path d="M294,295 Q318,284 342,295" fill="none" stroke="#072238" stroke-width="2" stroke-opacity="0.25" />
+            </g>
+
+            <g id="coral-right" class="coral-part" fill="#f78c6b">
+              <path
+                d="M430,304 L430,242 C430,230 416,230 416,242 L416,268 L402,268 C392,268 392,282 402,282 L420,282 L420,256 C420,248 438,248 438,256 L438,280 L456,280 C466,280 466,294 456,294 L442,294 L442,304 Z" />
+            </g>
+
+            <!-- Fish group -->
+            <g id="fish-group" class="fish-group" opacity="1">
+              <ellipse cx="195" cy="165" rx="22" ry="12" fill="#fb8500" />
+              <polygon points="173,165 158,154 158,176" fill="#fb8500" />
+              <path d="M192,154 L192,176" stroke="#ffffff" stroke-width="3.5" />
+              <circle cx="208" cy="162" r="2.3" fill="#071b33" />
+
+              <ellipse cx="385" cy="125" rx="16" ry="9" fill="#00b4d8" />
+              <polygon points="401,125 413,117 413,133" fill="#00b4d8" />
+              <circle cx="375" cy="123" r="2" fill="#071b33" />
+
+              <ellipse cx="425" cy="150" rx="13" ry="7.5" fill="#48cae4" />
+              <polygon points="438,150 448,144 448,156" fill="#48cae4" />
+            </g>
+
+            <!-- Plastic / debris layer -->
+            <g id="plastic-layer" class="plastic-layer" opacity="0">
+              <rect x="135" y="75" width="18" height="22" rx="3" fill="#ffffff" fill-opacity="0.85"
+                transform="rotate(-15 144 86)" />
+              <circle cx="275" cy="95" r="9" fill="none" stroke="#ffbe0b" stroke-width="3" />
+              <path d="M510,110 L535,104 L530,124 L512,126 Z" fill="#e2e8f0" fill-opacity="0.8" />
+            </g>
+          </svg>
+
+          <div class="status-banner">
+            <div class="status-top">
+              <strong id="reef-health-label">Reef Health Score: 86%</strong>
+              <span class="status-badge" id="reef-state-badge">Vibrant Biodiversity</span>
+            </div>
+            <p id="reef-diagnosis" style="font-size: 0.88rem; color: #e2eef9;">
+              Sisters' Islands Protected Reef: Warm tropical waters support colorful corals, reef fish, and low plastic
+              stress.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Interactive Sliders -->
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;">Adjust Ocean Conditions</h3>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="temp-slider">1. Sea Temperature Rise</label>
+              <span class="slider-value" id="temp-val">+0.5°C</span>
+            </div>
+            <input type="range" id="temp-slider" min="0" max="3" step="0.1" value="0.5" oninput="updateSimulator()" />
+            <div class="slider-scale">
+              <span>+0.0°C</span>
+              <span>+1.5°C</span>
+              <span>+3.0°C</span>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="ph-slider">2. Water Acidity (pH)</label>
+              <span class="slider-value" id="ph-val">8.10</span>
+            </div>
+            <input type="range" id="ph-slider" min="7.7" max="8.2" step="0.05" value="8.1"
+              oninput="updateSimulator()" />
+            <div class="slider-scale">
+              <span>7.70 (More Acidic)</span>
+              <span>7.95</span>
+              <span>8.20 (Baseline)</span>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="plastic-slider">3. Coastal Plastic / Runoff</label>
+              <span class="slider-value" id="plastic-val">Low (15%)</span>
+            </div>
+            <input type="range" id="plastic-slider" min="0" max="100" step="5" value="15" oninput="updateSimulator()" />
+            <div class="slider-scale">
+              <span>Low (0%)</span>
+              <span>Medium (50%)</span>
+              <span>High (100%)</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <a href="calculator.html" class="btn-outline-navy">Next: Waste Calculator →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clickable Marine Species Cards -->
+      <div class="species-section-title">
+        <h3 class="section-title" style="font-size: 1.45rem;">Marine Species Reactions</h3>
+        <p class="section-subtitle">
+          Click a species card to see how it responds to your current slider settings.
+        </p>
+      </div>
+
+      <div class="species-grid">
+        <button type="button" class="species-card selected" id="species-clownfish" onclick="selectSpecies('clownfish')">
+          <div class="species-name">Clownfish</div>
+          <div class="species-sub">Reef &amp; anemone shelter</div>
+          <div class="species-impact" id="summary-clownfish">Checking current water conditions...</div>
+        </button>
+
+        <button type="button" class="species-card" id="species-turtle" onclick="selectSpecies('turtle')">
+          <div class="species-name">Sea Turtles</div>
+          <div class="species-sub">Hawksbill &amp; green visitors</div>
+          <div class="species-impact" id="summary-turtle">Checking current water conditions...</div>
+        </button>
+
+        <button type="button" class="species-card" id="species-sponge" onclick="selectSpecies('sponge')">
+          <div class="species-name">Neptune’s Cup Sponge</div>
+          <div class="species-sub">Filter-feeding marine icon</div>
+          <div class="species-impact" id="summary-sponge">Checking current water conditions...</div>
+        </button>
+      </div>
+
+      <div class="species-detail-box" id="species-detail-box">
+        Select a marine species above to read detailed feedback linked to your simulator sliders.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>ReefPulse</strong> • Youth Web Project aligned with UN SDG 14 (Life Below Water).
+      </div>
+      <div>
+        Credits: Designed for young learners in Singapore (ages 11–25) • Typography: Google Fonts (Poppins) • Data
+        placeholders marked <code>[Fact & Source]</code>.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let selectedSpecies = 'clownfish';
+
+    function applyPreset(presetKey) {
+      const tempSlider = document.getElementById('temp-slider');
+      const phSlider = document.getElementById('ph-slider');
+      const plasticSlider = document.getElementById('plastic-slider');
+
+      document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+
+      if (presetKey === 'sisters') {
+        tempSlider.value = 0.5;
+        phSlider.value = 8.1;
+        plasticSlider.value = 15;
+        document.getElementById('preset-sisters').classList.add('active');
+      } else if (presetKey === 'strait') {
+        tempSlider.value = 1.2;
+        phSlider.value = 8.0;
+        plasticSlider.value = 45;
+        document.getElementById('preset-strait').classList.add('active');
+      } else if (presetKey === 'future2050') {
+        tempSlider.value = 2.5;
+        phSlider.value = 7.8;
+        plasticSlider.value = 80;
+        document.getElementById('preset-2050').classList.add('active');
+      }
+
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const temp = parseFloat(document.getElementById('temp-slider').value);
+      const ph = parseFloat(document.getElementById('ph-slider').value);
+      const plastic = parseInt(document.getElementById('plastic-slider').value, 10);
+
+      document.getElementById('temp-val').textContent = `+${temp.toFixed(1)}°C`;
+      document.getElementById('ph-val').textContent = ph.toFixed(2);
+
+      let plasticLabel = 'Low';
+      if (plastic >= 65) plasticLabel = 'High';
+      else if (plastic >= 30) plasticLabel = 'Medium';
+      document.getElementById('plastic-val').textContent = `${plasticLabel} (${plastic}%)`;
+
+      const tempStress = (temp / 3.0) * 42;
+      const phStress = ((8.2 - ph) / 0.5) * 28;
+      const plasticStress = (plastic / 100) * 30;
+      const totalStress = Math.min(100, Math.max(0, tempStress + phStress + plasticStress));
+      const healthScore = Math.round(100 - totalStress);
+
+      let coralColor = '#ff6b6b';
+      let badgeText = 'Vibrant Biodiversity';
+      let badgeBg = '#90e0ef';
+      let diagnosisText = 'Healthy conditions: colorful corals and active reef fish thrive.';
+
+      if (healthScore < 40) {
+        coralColor = '#e8eef5';
+        badgeText = 'Severe Bleaching & Stress';
+        badgeBg = '#ff6b6b';
+        diagnosisText = 'High heat, lower pH, or heavy runoff pushes corals toward bleaching and algae takeover.';
+      } else if (healthScore < 72) {
+        coralColor = '#ffb703';
+        badgeText = 'Stressed Reef';
+        badgeBg = '#ffd166';
+        diagnosisText = 'Moderate stress: corals begin losing color while algae and marine debris increase.';
+      }
+
+      document.querySelectorAll('.coral-part').forEach((el) => {
+        el.setAttribute('fill', coralColor);
+      });
+
+      const fishGroup = document.getElementById('fish-group');
+      fishGroup.style.opacity = Math.max(0.18, healthScore / 100).toFixed(2);
+
+      const algaeLayer = document.getElementById('algae-layer');
+      algaeLayer.style.opacity = Math.min(0.95, Math.max(0.1, (plastic / 100) * 0.75 + (totalStress / 100) * 0.25)).toFixed(2);
+
+      const plasticLayer = document.getElementById('plastic-layer');
+      plasticLayer.style.opacity = Math.min(1, plastic / 70).toFixed(2);
+
+      document.getElementById('reef-health-label').textContent = `Reef Health Score: ${healthScore}%`;
+      const badge = document.getElementById('reef-state-badge');
+      badge.textContent = badgeText;
+      badge.style.background = badgeBg;
+      document.getElementById('reef-diagnosis').textContent = diagnosisText;
+
+      updateSpeciesCards(temp, ph, plastic, healthScore);
+    }
+
+    function updateSpeciesCards(temp, ph, plastic, healthScore) {
+      const clownSummary =
+        healthScore >= 70
+          ? 'Strong shelter: healthy corals support reef fish.'
+          : 'Shelter at risk: stressed corals reduce reef cover.';
+      const turtleSummary =
+        plastic < 50
+          ? 'Lower debris risk near foraging areas.'
+          : 'Higher debris & runoff risk in coastal waters.';
+      const spongeSummary =
+        ph >= 7.95 && plastic < 60
+          ? 'Steady water flow & clarity support filtering.'
+          : 'Fine sediment & runoff can clog filter pores.';
+
+      document.getElementById('summary-clownfish').textContent = clownSummary;
+      document.getElementById('summary-turtle').textContent = turtleSummary;
+      document.getElementById('summary-sponge').textContent = spongeSummary;
+
+      const details = {
+        clownfish: `Clownfish rely on reef habitat structure. At +${temp.toFixed(1)}°C and ${healthScore}% reef health, ${clownSummary.toLowerCase()}`,
+        turtle: `Sea turtles navigate across regional waters and encounter coastal waste. At ${plastic}% plastic/runoff, ${turtleSummary.toLowerCase()}`,
+        sponge: `Neptune’s cup sponges pump water to feed. At pH ${ph.toFixed(2)} and ${plastic}% runoff, ${spongeSummary.toLowerCase()}`
+      };
+
+      document.getElementById('species-detail-box').textContent = details[selectedSpecies] || details.clownfish;
+    }
+
+    function selectSpecies(speciesKey) {
+      selectedSpecies = speciesKey;
+      document.querySelectorAll('.species-card').forEach((card) => card.classList.remove('selected'));
+      const activeCard = document.getElementById('species-' + speciesKey);
+      if (activeCard) activeCard.classList.add('selected');
+      updateSimulator();
+    }
+
+    updateSimulator();
+  </script>
+</body>
+
+</html>

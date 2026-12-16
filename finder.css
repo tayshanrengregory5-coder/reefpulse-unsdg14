@@ -1,0 +1,327 @@
+/* ReefPulse Marine Action & Reef Resource Finder */
+.finder-section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3.75rem;
+}
+
+.finder-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.finder-header {
+  margin-bottom: 1.25rem;
+}
+
+.finder-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--reef-orange);
+  margin-bottom: 0.3rem;
+}
+
+.finder-title {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  color: var(--text-heading);
+  margin-bottom: 0.4rem;
+}
+
+.finder-subtitle {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  max-width: 680px;
+}
+
+.finder-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.finder-input-wrap {
+  flex: 1 1 240px;
+}
+
+.finder-input {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.finder-input:focus-visible {
+  outline: 2px solid var(--sea-cyan);
+  outline-offset: 2px;
+}
+
+.finder-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: var(--reef-orange);
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.finder-submit-btn:hover:not(:disabled) {
+  background: var(--reef-orange-hover);
+  transform: translateY(-1px);
+}
+
+.finder-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.finder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+}
+
+.finder-chip {
+  background: var(--surface-white);
+  color: var(--text-heading);
+  border: 1px solid var(--input-border);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.finder-chip:hover {
+  background: var(--surface-soft);
+  border-color: var(--sea-lagoon);
+}
+
+.finder-chip.active {
+  background: #0e7490;
+  color: #ffffff;
+  border-color: #0e7490;
+}
+
+[data-theme="dark"] .finder-chip.active {
+  background: #22d3ee;
+  color: #061821;
+  border-color: #22d3ee;
+}
+
+.finder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.finder-item {
+  background: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.finder-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.finder-media {
+  width: 100%;
+  height: 140px;
+  background: var(--surface-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.finder-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.finder-fallback-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--accent-kicker);
+}
+
+.finder-item-body {
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.45rem;
+}
+
+.finder-item-tag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  color: var(--accent-kicker);
+}
+
+.finder-item-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.35;
+}
+
+.finder-item-tip {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.finder-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-kicker);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.finder-item-link:hover {
+  color: var(--reef-orange);
+}
+
+/* Loading Skeletons */
+.finder-skeleton {
+  background: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
+
+.finder-skel-img {
+  height: 140px;
+  background: #cbd5e1;
+  opacity: 0.45;
+  animation: finderPulse 1.3s ease-in-out infinite;
+}
+
+.finder-skel-line {
+  height: 14px;
+  margin: 0.75rem 1rem 0;
+  border-radius: 6px;
+  background: #cbd5e1;
+  opacity: 0.45;
+  animation: finderPulse 1.3s ease-in-out infinite;
+}
+
+.finder-skel-line.short {
+  width: 55%;
+}
+
+[data-theme="dark"] .finder-skel-img,
+[data-theme="dark"] .finder-skel-line {
+  background: #334155;
+  opacity: 0.65;
+}
+
+@keyframes finderPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.finder-status {
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px dashed var(--input-border);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.finder-retry-btn {
+  margin-top: 0.65rem;
+  background: var(--sea-lagoon);
+  color: #ffffff;
+  border: none;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .finder-retry-btn {
+  background: var(--sea-cyan);
+  color: var(--sea-abyss);
+}
+
+.finder-attribution {
+  margin-top: 1.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .finder-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .finder-section {
+    padding: 0 1.25rem 2.5rem;
+  }
+
+  .finder-card {
+    padding: 1.25rem;
+  }
+
+  .finder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finder-submit-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finder-skel-img,
+  .finder-skel-line {
+    animation: none;
+  }
+}

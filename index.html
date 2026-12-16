@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReefPulse — Home &amp; The Problem (UN SDG 14)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="media.css" />
+  <script src="theme.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #083344 0%, #0f766e 45%, #0e7490 78%, #f97316 100%);
+      background-size: 300% 300%;
+      animation: reefPulseSeaShift 14s ease infinite;
+    }
+
+    @keyframes reefPulseSeaShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #hero-particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-typing-row {
+      min-height: 2.1rem;
+      display: flex;
+      align-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.15rem, 2.3vw, 1.45rem);
+      font-weight: 700;
+      color: var(--sea-foam);
+      margin-bottom: 0.9rem;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background-color: var(--sea-foam);
+      margin-left: 3px;
+      animation: blinkCursor 0.9s steps(1, end) infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 75svh;
+        background-size: 220% 220%;
+        overflow-x: clip;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero {
+        animation: none;
+        background-position: 50% 50%;
+      }
+
+      .typing-cursor {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ReefPulse</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary ReefPulse Pages">
+        <a href="index.html" class="nav-link active" aria-current="page">Home &amp; Problem</a>
+        <a href="simulator.html" class="nav-link">Reef Simulator</a>
+        <a href="calculator.html" class="nav-link">Waste Calculator</a>
+        <a href="habits.html" class="nav-link">Daily Habits</a>
+        <a href="pledge.html" class="nav-link">Take the Pledge</a>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-pressed="false" onclick="toggleTheme()">
+          🌙 Dark Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="top">
+      <video
+        id="hero-video"
+        class="hero-video-bg"
+        poster="assets/images/hero-banner.webp"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+      >
+        <source src="assets/video/hero-loop.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-video-overlay" aria-hidden="true"></div>
+      <canvas id="hero-particles" aria-hidden="true"></canvas>
+
+      <div class="hero-inner">
+        <div>
+          <span class="sdg-pill">
+            <i data-lucide="waves" style="width:15px;height:15px;"></i>
+            UN SDG 14: Life Below Water • Singapore Youth Edition
+          </span>
+          <h1>See How Everyday City Habits Shape Singapore’s Coral Reefs</h1>
+          <div class="hero-typing-row" aria-live="polite">
+            <span id="hero-typed-text"></span><span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+          <p>
+            Built for young people in Singapore who want to connect daily urban choices—like takeaway packaging, energy use, and coastal runoff—with coral reef survival below the surface.
+          </p>
+          <div class="hero-actions">
+            <a href="simulator.html" class="btn-primary">Start now</a>
+            <a href="#the-problem" class="btn-secondary">Explore the problem</a>
+          </div>
+        </div>
+
+        <aside class="hero-summary-card" aria-label="Quick Overview">
+          <h2>Explore All 5 Pages</h2>
+          <ul class="hero-summary-list">
+            <li><strong>1. The Problem:</strong> Why urban heat, runoff, and plastics reach local reefs.</li>
+            <li><strong>2. Reef Stress Simulator:</strong> Adjust temperature, pH, and plastic on a live SVG reef.</li>
+            <li><strong>3. Waste Calculator:</strong> Estimate your weekly single-use plastic footprint.</li>
+            <li><strong>4. Daily Habits:</strong> See how small everyday swaps protect Singapore’s corals.</li>
+            <li><strong>5. Take the Pledge:</strong> Commit to a practical action for Singapore waters.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <button
+        type="button"
+        id="hero-video-toggle"
+        class="hero-video-toggle"
+        aria-pressed="false"
+        aria-label="Pause background video"
+      >
+        Pause
+      </button>
+    </div>
+
+    <section class="section" id="the-problem">
+      <div class="section-header">
+        <div class="section-kicker">The Problem</div>
+        <h2 class="section-title">Why Local Urban Life Matters Below Water</h2>
+        <p class="section-subtitle">
+          Even in a busy port city with active shipping lanes, Singapore supports living coral reefs—yet warming seas, shifting ocean chemistry, and land-based waste put constant pressure on marine life.
+        </p>
+      </div>
+
+      <div class="problem-grid">
+        <article class="problem-card">
+          <div class="icon-badge" aria-hidden="true">
+            <i data-lucide="thermometer" style="width:22px;height:22px;"></i>
+          </div>
+          <h3>Warming Waters &amp; Bleaching</h3>
+          <p>
+            When sea temperatures stay elevated, corals expel the colorful algae living in their tissues, turning pale or white and losing a vital energy source.
+          </p>
+          <span class="fact-slot">[Fact &amp; Source: Singapore coral bleaching &amp; sea surface temperature data]</span>
+        </article>
+
+        <article class="problem-card">
+          <div class="icon-badge" aria-hidden="true">
+            <i data-lucide="droplets" style="width:22px;height:22px;"></i>
+          </div>
+          <h3>Ocean Acidification (Lower pH)</h3>
+          <p>
+            Absorbing extra carbon dioxide lowers ocean pH, making it harder for corals and shellfish to build strong calcium carbonate structures.
+          </p>
+          <span class="fact-slot">[Fact &amp; Source: ocean pH &amp; calcification impact study]</span>
+        </article>
+
+        <article class="problem-card">
+          <div class="icon-badge" aria-hidden="true">
+            <i data-lucide="trash-2" style="width:22px;height:22px;"></i>
+          </div>
+          <h3>Urban Runoff &amp; Plastic Waste</h3>
+          <p>
+            Single-use cups, bags, and storm-drain runoff from city streets can wash toward coastlines, smothering corals or fueling excess algae growth.
+          </p>
+          <span class="fact-slot">[Fact &amp; Source: Singapore waste &amp; marine debris report]</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="media-section" aria-labelledby="theme-song-heading">
+      <div class="media-card">
+        <div class="media-header">
+          <div class="media-kicker">AI-Generated Audio</div>
+          <h2 class="media-title" id="theme-song-heading">Our theme song</h2>
+          <p class="media-subtitle">Press play to hear our jingle.</p>
+        </div>
+
+        <div class="suno-embed-wrap">
+          <iframe
+            class="suno-embed-frame"
+            src="https://suno.com/embed/ff7203a1-013a-4c9e-b134-3b8f7141dcc8"
+            title="ReefPulse theme song player on Suno"
+            width="760"
+            height="240"
+            allow="encrypted-media; fullscreen"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <p class="media-fallback-note">
+          Trouble loading the player?
+          <a href="https://suno.com/song/ff7203a1-013a-4c9e-b134-3b8f7141dcc8" target="_blank" rel="noopener noreferrer">
+            Listen on Suno ↗
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="credits-section" aria-labelledby="asset-credits-heading">
+      <div class="credits-card">
+        <h2 class="credits-title" id="asset-credits-heading">Asset credits</h2>
+        <ul class="credits-list">
+          <li>Theme song: made with <a href="https://suno.com" target="_blank" rel="noopener noreferrer">Suno</a> (free plan, personal non-commercial use), played with Suno’s embed player.</li>
+          <li>Hero banner and illustrations: made with <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Gemini</a> (Nano Banana).</li>
+          <li>Hero video: made with <a href="https://flow.google.com" target="_blank" rel="noopener noreferrer">Google Flow</a>.</li>
+        </ul>
+        <p class="credits-note">
+          All assets were made with AI from our own prompts. Prompts are in our prompt journal.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>ReefPulse</strong> • Youth Web Project aligned with UN SDG 14 (Life Below Water).
+      </div>
+      <div>
+        Credits: Designed for young learners in Singapore • Typography: Plus Jakarta Sans &amp; Inter • Data placeholders marked <code>[Fact &amp; Source]</code>.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
+
+    (function () {
+      const video = document.getElementById('hero-video');
+      const toggleBtn = document.getElementById('hero-video-toggle');
+      if (!video || !toggleBtn) return;
+
+      const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let userPaused = false;
+
+      function updateButton(isPlaying) {
+        toggleBtn.textContent = isPlaying ? 'Pause' : 'Play';
+        toggleBtn.setAttribute('aria-pressed', String(!isPlaying));
+        toggleBtn.setAttribute(
+          'aria-label',
+          isPlaying ? 'Pause background video' : 'Play background video'
+        );
+      }
+
+      function showPosterOnly() {
+        video.pause();
+        video.removeAttribute('autoplay');
+        while (video.firstChild) {
+          video.removeChild(video.firstChild);
+        }
+        video.load();
+        updateButton(false);
+      }
+
+      function syncVideoMotion() {
+        if (reduceMotionQuery.matches) {
+          showPosterOnly();
+          return;
+        }
+
+        if (!video.querySelector('source')) {
+          const source = document.createElement('source');
+          source.src = 'assets/video/hero-loop.mp4';
+          source.type = 'video/mp4';
+          video.appendChild(source);
+          video.load();
+        }
+
+        if (!userPaused) {
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise
+              .then(() => updateButton(true))
+              .catch(() => updateButton(false));
+          } else {
+            updateButton(!video.paused);
+          }
+        }
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        if (reduceMotionQuery.matches) return;
+        if (video.paused) {
+          userPaused = false;
+          video.play().then(() => updateButton(true)).catch(() => updateButton(false));
+        } else {
+          userPaused = true;
+          video.pause();
+          updateButton(false);
+        }
+      });
+
+      video.addEventListener('play', () => updateButton(true));
+      video.addEventListener('pause', () => updateButton(false));
+
+      if (reduceMotionQuery.addEventListener) {
+        reduceMotionQuery.addEventListener('change', syncVideoMotion);
+      } else if (reduceMotionQuery.addListener) {
+        reduceMotionQuery.addListener(syncVideoMotion);
+      }
+
+      syncVideoMotion();
+    })();
+
+    (function () {
+      const heroEl = document.querySelector('.hero');
+      const canvas = document.getElementById('hero-particles');
+      if (!heroEl || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let rafId = null;
+      let width = 0;
+      let height = 0;
+      let dots = [];
+
+      function createDots() {
+        const count = Math.min(55, Math.max(18, Math.floor((width * height) / 14000)));
+        dots = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: 1.8 + Math.random() * 1.7
+        }));
+      }
+
+      function resizeCanvas() {
+        const rect = heroEl.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, Math.floor(rect.width));
+        height = Math.max(1, Math.floor(rect.height));
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createDots();
+      }
+
+      function drawFrame(stepMotion) {
+        ctx.clearRect(0, 0, width, height);
+        const maxDist = 115;
+
+        for (let i = 0; i < dots.length; i++) {
+          const a = dots[i];
+          if (stepMotion) {
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x <= 0 || a.x >= width) a.vx *= -1;
+            if (a.y <= 0 || a.y >= height) a.vy *= -1;
+          }
+
+          for (let j = i + 1; j < dots.length; j++) {
+            const b = dots[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.35;
+              ctx.strokeStyle = `rgba(103, 232, 249, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.9;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function loop() {
+        if (reduceMotionQuery.matches) {
+          stopAnimation();
+          return;
+        }
+        drawFrame(true);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function stopAnimation() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      function syncMotionPreference() {
+        resizeCanvas();
+        if (reduceMotionQuery.matches) {
+          stopAnimation();
+        } else if (rafId === null) {
+          loop();
+        }
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('orientationchange', () => {
+        setTimeout(resizeCanvas, 150);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(resizeCanvas);
+      }
+      if (typeof ResizeObserver === 'function') {
+        const ro = new ResizeObserver(resizeCanvas);
+        ro.observe(heroEl);
+      }
+      if (reduceMotionQuery.addEventListener) {
+        reduceMotionQuery.addEventListener('change', syncMotionPreference);
+      } else if (reduceMotionQuery.addListener) {
+        reduceMotionQuery.addListener(syncMotionPreference);
+      }
+
+      syncMotionPreference();
+    })();
+
+    (function () {
+      const typedEl = document.getElementById('hero-typed-text');
+      if (!typedEl) return;
+
+      const phrases = [
+        'Protect local reefs.',
+        'Cut coastal plastic.',
+        'Save marine life.'
+      ];
+      const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let timerId = null;
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function clearTimer() {
+        if (timerId !== null) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+      }
+
+      function tick() {
+        if (reduceMotionQuery.matches) {
+          typedEl.textContent = phrases[0];
+          return;
+        }
+
+        const currentPhrase = phrases[phraseIndex];
+
+        if (!isDeleting) {
+          charIndex += 1;
+          typedEl.textContent = currentPhrase.slice(0, charIndex);
+
+          if (charIndex === currentPhrase.length) {
+            isDeleting = true;
+            timerId = setTimeout(tick, 1400);
+          } else {
+            timerId = setTimeout(tick, 75);
+          }
+        } else {
+          charIndex -= 1;
+          typedEl.textContent = currentPhrase.slice(0, charIndex);
+
+          if (charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            timerId = setTimeout(tick, 350);
+          } else {
+            timerId = setTimeout(tick, 45);
+          }
+        }
+      }
+
+      function syncTypingMotion() {
+        clearTimer();
+        if (reduceMotionQuery.matches) {
+          typedEl.textContent = phrases[0];
+        } else {
+          phraseIndex = 0;
+          charIndex = 0;
+          isDeleting = false;
+          typedEl.textContent = '';
+          tick();
+        }
+      }
+
+      if (reduceMotionQuery.addEventListener) {
+        reduceMotionQuery.addEventListener('change', syncTypingMotion);
+      } else if (reduceMotionQuery.addListener) {
+        reduceMotionQuery.addListener(syncTypingMotion);
+      }
+
+      syncTypingMotion();
+    })();
+  </script>
+</body>
+</html>

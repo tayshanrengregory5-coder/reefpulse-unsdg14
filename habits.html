@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReefPulse — Daily Habits &amp; Coral Impact (UN SDG 14)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js" defer></script>
+  <link rel="stylesheet" href="finder.css" />
+  <script src="finder.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    .habit-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .habit-filter-btn {
+      background-color: var(--surface-white);
+      color: var(--text-heading);
+      border: 1px solid var(--input-border);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 1;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .habit-filter-btn:hover {
+      background-color: var(--surface-soft);
+      border-color: var(--sea-lagoon);
+    }
+
+    .habit-filter-btn.active {
+      background-color: #0e7490;
+      color: #ffffff;
+      border-color: #0e7490;
+      opacity: 1;
+    }
+
+    [data-theme="dark"] .habit-filter-btn.active {
+      background-color: #22d3ee;
+      color: #061821;
+      border-color: #22d3ee;
+      opacity: 1;
+    }
+
+    .habit-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .habit-fact-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .habit-fact-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .habit-fact-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      color: var(--accent-kicker);
+    }
+
+    .habit-fact-card h3 {
+      font-size: 1.05rem;
+      color: var(--text-heading);
+    }
+
+    .habit-fact-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .habit-swap-note {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .page-next-row {
+      margin-top: 1.75rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 820px) {
+      .habit-facts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ReefPulse</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary ReefPulse Pages">
+        <a href="index.html" class="nav-link">Home &amp; Problem</a>
+        <a href="simulator.html" class="nav-link">Reef Simulator</a>
+        <a href="calculator.html" class="nav-link">Waste Calculator</a>
+        <a href="habits.html" class="nav-link active">Daily Habits</a>
+        <a href="pledge.html" class="nav-link">Take the Pledge</a>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-pressed="false" onclick="toggleTheme()">
+          🌙 Dark Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="everyday-habit-facts">
+      <div class="section-header">
+        <div class="section-kicker">Small Habits, Real Impact</div>
+        <h1 class="section-title">How Everyday Actions Reach Coral Reefs</h1>
+        <p class="section-subtitle">
+          Select a daily habit category to see how routine choices connect to marine life and Singapore’s coastal reefs.
+        </p>
+      </div>
+
+      <div class="habit-filter-row" role="group" aria-label="Filter habit impact facts">
+        <button type="button" class="habit-filter-btn active" data-habit="all" onclick="filterHabitFacts('all')">All
+          Habits</button>
+        <button type="button" class="habit-filter-btn" data-habit="plastics"
+          onclick="filterHabitFacts('plastics')">Single-Use Plastics</button>
+        <button type="button" class="habit-filter-btn" data-habit="runoff" onclick="filterHabitFacts('runoff')">Drain
+          &amp; Runoff</button>
+        <button type="button" class="habit-filter-btn" data-habit="energy" onclick="filterHabitFacts('energy')">Energy
+          &amp; CO₂</button>
+        <button type="button" class="habit-filter-btn" data-habit="local" onclick="filterHabitFacts('local')">Singapore
+          Reefs</button>
+      </div>
+
+      <div class="habit-facts-grid" id="habit-facts-grid"></div>
+
+      <div class="page-next-row">
+        <a href="pledge.html" class="btn-outline-navy">Next: Take the pledge →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>ReefPulse</strong> • Youth Web Project aligned with UN SDG 14 (Life Below Water).
+      </div>
+      <div>
+        Credits: Designed for young learners in Singapore (ages 11–25) • Typography: Plus Jakarta Sans &amp; Inter •
+        Data placeholders marked <code>[Fact &amp; Source]</code>.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const HABIT_FACTS = [
+        {
+          id: 'plastic-debris',
+          category: 'plastics',
+          tag: 'Single-Use Plastics',
+          icon: 'recycle',
+          title: 'Plastics Can Smother, Entangle & Carry Microplastics',
+          fact: '[Fact & Source: Singapore marine litter composition & coral microplastic trapping study]',
+          swap: 'Daily swap: Carry a reusable tumbler, container, and tote bag instead of single-use disposables.'
+        },
+        {
+          id: 'runoff-algae',
+          category: 'runoff',
+          tag: 'Drain & Runoff',
+          icon: 'droplets',
+          title: 'Storm Drains Link Street Runoff to Coastal Waters',
+          fact: '[Fact & Source: Urban storm-drain runoff, nutrient loading & coastal algal bloom report]',
+          swap: 'Daily swap: Dispose of litter and household waste properly—never into drains or waterways.'
+        },
+        {
+          id: 'ocean-acidification',
+          category: 'energy',
+          tag: 'Energy & CO₂',
+          icon: 'zap',
+          title: 'Extra CO₂ Makes Coral Skeleton-Building Harder',
+          fact: '[Fact & Source: Ocean carbon uptake, seawater pH shift & coral calcification research]',
+          swap: 'Daily swap: Cut unnecessary electricity use (such as AC and standby devices) to lower energy emissions.'
+        },
+        {
+          id: 'sg-reef-resilience',
+          category: 'local',
+          tag: 'Singapore Reefs',
+          icon: 'waves',
+          title: 'Small Reefs Still Hold High Biodiversity Worth Protecting',
+          fact: '[Fact & Source: Singapore coral reef cover history, coral/fish biodiversity & restoration program]',
+          swap: 'Daily swap: Learn local reef rules, support restoration efforts, and share accurate facts with peers.'
+        }
+      ];
+
+      let currentHabitFilter = 'all';
+
+      function renderHabitFacts() {
+        const grid = document.getElementById('habit-facts-grid');
+        if (!grid) return;
+
+        const items =
+          currentHabitFilter === 'all'
+            ? HABIT_FACTS
+            : HABIT_FACTS.filter((f) => f.category === currentHabitFilter);
+
+        grid.innerHTML = '';
+
+        items.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'habit-fact-card';
+
+          const top = document.createElement('div');
+          top.className = 'habit-fact-top';
+
+          const badge = document.createElement('span');
+          badge.className = 'habit-fact-tag';
+          badge.innerHTML = `<i data-lucide="${item.icon}" style="width:14px;height:14px;"></i>${item.tag}`;
+
+          top.appendChild(badge);
+
+          const heading = document.createElement('h3');
+          heading.textContent = item.title;
+
+          const body = document.createElement('p');
+          body.textContent = item.fact;
+
+          const swap = document.createElement('div');
+          swap.className = 'habit-swap-note';
+          swap.textContent = item.swap;
+
+          card.appendChild(top);
+          card.appendChild(heading);
+          card.appendChild(body);
+          card.appendChild(swap);
+          grid.appendChild(card);
+        });
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      window.filterHabitFacts = function (category) {
+        currentHabitFilter = category;
+        document.querySelectorAll('.habit-filter-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-habit') === category);
+        });
+        renderHabitFacts();
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderHabitFacts);
+      } else {
+        renderHabitFacts();
+      }
+    })();
+  </script>
+</body>
+
+</html>

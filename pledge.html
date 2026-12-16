@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReefPulse — Take the Pledge (UN SDG 14)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ReefPulse</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary ReefPulse Pages">
+        <a href="index.html" class="nav-link">Home &amp; Problem</a>
+        <a href="simulator.html" class="nav-link">Reef Simulator</a>
+        <a href="calculator.html" class="nav-link">Waste Calculator</a>
+        <a href="habits.html" class="nav-link">Daily Habits</a>
+        <a href="pledge.html" class="nav-link active">Take the Pledge</a>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-pressed="false" onclick="toggleTheme()">
+          🌙 Dark Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-kicker">Action For SDG 14</div>
+        <h2 class="section-title">Take the ReefPulse Pledge</h2>
+        <p class="section-subtitle">
+          Choose a nickname (no real names or personal details needed) and commit to one action that supports cleaner
+          waters in Singapore.
+        </p>
+      </div>
+
+      <div class="calc-grid">
+        <form class="card" onsubmit="addPledge(event)">
+          <div class="field-row">
+            <label for="pledge-alias">Nickname or Group Tag (optional, no real names)</label>
+            <input type="text" id="pledge-alias" maxlength="30" placeholder="e.g., Sec3EcoSquad or MarineFan" />
+          </div>
+
+          <div class="field-row">
+            <label for="pledge-category">Action Category</label>
+            <select id="pledge-category" onchange="syncActionToCategory()">
+              <option value="Reusable Swap">Reusable Swap</option>
+              <option value="Refuse Plastic">Refuse Plastic</option>
+              <option value="Coastal Clean-Up">Coastal Clean-Up</option>
+              <option value="Spread Awareness">Spread Awareness</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="pledge-action">Choose your marine action</label>
+            <select id="pledge-action" onchange="syncCategoryToAction()">
+              <option value="Bring a reusable tumbler and lunchbox for takeaways">Bring a reusable tumbler and lunchbox
+                for takeaways</option>
+              <option value="Refuse unnecessary plastic bags and straws">Refuse unnecessary plastic bags and straws
+              </option>
+              <option value="Join a local coastal or shoreline clean-up">Join a local coastal or shoreline clean-up
+              </option>
+              <option value="Share Singapore coral reef facts with friends">Share Singapore coral reef facts with
+                friends</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">Add my pledge</button>
+        </form>
+
+        <div>
+          <div class="card" style="margin-bottom: 1.25rem;">
+            <h3 style="color: var(--text-heading); margin-bottom: 0.35rem;">Pledges by Action Category</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.9rem;">
+              Updates live whenever you add or remove a pledge.
+            </p>
+            <div id="pledge-chart-empty" class="empty-state-msg" hidden>
+              Add your first pledge to see your chart
+            </div>
+            <div id="pledge-chart-wrap" class="chart-canvas-wrap">
+              <canvas id="pledge-doughnut-chart" aria-label="Doughnut chart of pledges by action category"></canvas>
+            </div>
+          </div>
+
+          <div class="pledge-board-header">
+            <h3 style="color: var(--text-heading); margin-bottom: 0.35rem;">Community Pledge Board</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Pledges stay in your browser session for privacy.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter pledges by category">
+            <button type="button" class="filter-btn active" data-filter="All" onclick="setFilter('All')">All</button>
+            <button type="button" class="filter-btn" data-filter="Reusable Swap"
+              onclick="setFilter('Reusable Swap')">Reusable Swap</button>
+            <button type="button" class="filter-btn" data-filter="Refuse Plastic"
+              onclick="setFilter('Refuse Plastic')">Refuse Plastic</button>
+            <button type="button" class="filter-btn" data-filter="Coastal Clean-Up"
+              onclick="setFilter('Coastal Clean-Up')">Coastal Clean-Up</button>
+            <button type="button" class="filter-btn" data-filter="Spread Awareness"
+              onclick="setFilter('Spread Awareness')">Spread Awareness</button>
+          </div>
+
+          <div class="pledge-list" id="pledge-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>ReefPulse</strong> • Youth Web Project aligned with UN SDG 14 (Life Below Water).
+      </div>
+      <div>
+        Credits: Designed for young learners in Singapore (ages 11–25) • Typography: Plus Jakarta Sans &amp; Inter •
+        Data placeholders marked <code>[Fact & Source]</code>.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CATEGORIES = [
+      'Reusable Swap',
+      'Refuse Plastic',
+      'Coastal Clean-Up',
+      'Spread Awareness'
+    ];
+
+    const ACTION_TO_CATEGORY = {
+      'Bring a reusable tumbler and lunchbox for takeaways': 'Reusable Swap',
+      'Refuse unnecessary plastic bags and straws': 'Refuse Plastic',
+      'Join a local coastal or shoreline clean-up': 'Coastal Clean-Up',
+      'Share Singapore coral reef facts with friends': 'Spread Awareness'
+    };
+
+    const CATEGORY_TO_ACTION = {
+      'Reusable Swap': 'Bring a reusable tumbler and lunchbox for takeaways',
+      'Refuse Plastic': 'Refuse unnecessary plastic bags and straws',
+      'Coastal Clean-Up': 'Join a local coastal or shoreline clean-up',
+      'Spread Awareness': 'Share Singapore coral reef facts with friends'
+    };
+
+    let pledges = [
+      {
+        id: 1,
+        alias: 'BlueFin14',
+        category: 'Reusable Swap',
+        action: 'Bring a reusable tumbler and lunchbox for takeaways'
+      },
+      {
+        id: 2,
+        alias: 'EastCoastYouth',
+        category: 'Refuse Plastic',
+        action: 'Refuse unnecessary plastic bags and straws'
+      }
+    ];
+    let nextPledgeId = 3;
+    let activeFilter = 'All';
+    let pledgeChart = null;
+
+    function syncActionToCategory() {
+      const cat = document.getElementById('pledge-category').value;
+      const actionSelect = document.getElementById('pledge-action');
+      if (CATEGORY_TO_ACTION[cat]) {
+        actionSelect.value = CATEGORY_TO_ACTION[cat];
+      }
+    }
+
+    function syncCategoryToAction() {
+      const action = document.getElementById('pledge-action').value;
+      const catSelect = document.getElementById('pledge-category');
+      if (ACTION_TO_CATEGORY[action]) {
+        catSelect.value = ACTION_TO_CATEGORY[action];
+      }
+    }
+
+    function addPledge(event) {
+      event.preventDefault();
+      const rawAlias = document.getElementById('pledge-alias').value.trim();
+      const alias = rawAlias ? rawAlias : 'SG_ReefFriend';
+      const action = document.getElementById('pledge-action').value;
+      const category =
+        ACTION_TO_CATEGORY[action] || document.getElementById('pledge-category').value;
+
+      pledges.unshift({
+        id: nextPledgeId++,
+        alias,
+        category,
+        action
+      });
+
+      document.getElementById('pledge-alias').value = '';
+      renderAll();
+    }
+
+    function deletePledge(id) {
+      pledges = pledges.filter((item) => item.id !== id);
+      renderAll();
+    }
+
+    function setFilter(filterName) {
+      activeFilter = filterName;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-filter') === activeFilter;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-pressed', String(isMatch));
+      });
+      renderPledgeList();
+    }
+
+    function renderPledgeList() {
+      const listEl = document.getElementById('pledge-list');
+      listEl.innerHTML = '';
+
+      if (pledges.length === 0) {
+        const emptyCard = document.createElement('div');
+        emptyCard.className = 'empty-state-msg';
+        emptyCard.textContent = 'No pledges yet. Add your first pledge to get started.';
+        listEl.appendChild(emptyCard);
+        return;
+      }
+
+      const filtered =
+        activeFilter === 'All'
+          ? pledges
+          : pledges.filter((item) => item.category === activeFilter);
+
+      if (filtered.length === 0) {
+        const noMatchCard = document.createElement('div');
+        noMatchCard.className = 'empty-state-msg';
+        noMatchCard.textContent = `No pledges found under "${activeFilter}". Try another filter or add a pledge in this category.`;
+        listEl.appendChild(noMatchCard);
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'pledge-item';
+
+        const content = document.createElement('div');
+        content.className = 'pledge-item-body';
+
+        const topLine = document.createElement('div');
+        topLine.className = 'pledge-item-top';
+
+        const strong = document.createElement('strong');
+        strong.textContent = item.alias;
+
+        const tag = document.createElement('span');
+        tag.className = 'pledge-category-tag';
+        tag.textContent = item.category;
+
+        topLine.appendChild(strong);
+        topLine.appendChild(tag);
+
+        const actionText = document.createElement('p');
+        actionText.className = 'pledge-action-text';
+        actionText.textContent = item.action;
+
+        content.appendChild(topLine);
+        content.appendChild(actionText);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'pledge-delete-btn';
+        delBtn.setAttribute('aria-label', `Delete pledge by ${item.alias}`);
+        delBtn.textContent = 'Delete';
+        delBtn.onclick = () => deletePledge(item.id);
+
+        card.appendChild(content);
+        card.appendChild(delBtn);
+        listEl.appendChild(card);
+      });
+    }
+
+    function getCategoryCounts() {
+      return CATEGORIES.map(
+        (cat) => pledges.filter((item) => item.category === cat).length
+      );
+    }
+
+    function getChartPalette() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return {
+        sliceColors: isDark
+          ? ['#22d3ee', '#4ade80', '#fb923c', '#facc15']
+          : ['#0e7490', '#16a34a', '#f97316', '#0284c7'],
+        borderColor: isDark ? '#0c2533' : '#ffffff',
+        labelColor: isDark ? '#f3f4f6' : '#1f2937'
+      };
+    }
+
+    function renderChart() {
+      const emptyEl = document.getElementById('pledge-chart-empty');
+      const wrapEl = document.getElementById('pledge-chart-wrap');
+      const canvas = document.getElementById('pledge-doughnut-chart');
+
+      if (pledges.length === 0) {
+        emptyEl.hidden = false;
+        wrapEl.hidden = true;
+        if (pledgeChart) {
+          pledgeChart.destroy();
+          pledgeChart = null;
+        }
+        return;
+      }
+
+      emptyEl.hidden = true;
+      wrapEl.hidden = false;
+
+      if (!canvas || typeof window.Chart === 'undefined') return;
+
+      const counts = getCategoryCounts();
+      const palette = getChartPalette();
+
+      if (!pledgeChart) {
+        pledgeChart = new window.Chart(canvas.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: CATEGORIES,
+            datasets: [
+              {
+                label: 'Pledges',
+                data: counts,
+                backgroundColor: palette.sliceColors,
+                borderColor: palette.borderColor,
+                borderWidth: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  color: palette.labelColor,
+                  boxWidth: 14,
+                  padding: 14,
+                  font: {
+                    family: "'Inter', sans-serif",
+                    size: 12,
+                    weight: 600
+                  }
+                }
+              },
+              tooltip: {
+                bodyFont: {
+                  family: "'Inter', sans-serif"
+                }
+              }
+            }
+          }
+        });
+      } else {
+        pledgeChart.data.labels = CATEGORIES;
+        pledgeChart.data.datasets[0].data = counts;
+        pledgeChart.data.datasets[0].backgroundColor = palette.sliceColors;
+        pledgeChart.data.datasets[0].borderColor = palette.borderColor;
+        pledgeChart.options.plugins.legend.labels.color = palette.labelColor;
+        pledgeChart.update();
+      }
+    }
+
+    function renderAll() {
+      renderPledgeList();
+      renderChart();
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      syncCategoryToAction();
+      setFilter('All');
+      renderChart();
+
+      const observer = new MutationObserver(function () {
+        renderChart();
+      });
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReefPulse — Waste Calculator (UN SDG 14)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ReefPulse</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary ReefPulse Pages">
+        <a href="index.html" class="nav-link">Home &amp; Problem</a>
+        <a href="simulator.html" class="nav-link">Reef Simulator</a>
+        <a href="calculator.html" class="nav-link active">Waste Calculator</a>
+        <a href="habits.html" class="nav-link">Daily Habits</a>
+        <a href="pledge.html" class="nav-link">Take the Pledge</a>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-pressed="false" onclick="toggleTheme()">
+          🌙 Dark Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-kicker">Daily Habits</div>
+        <h2 class="section-title">Single-Use Waste Calculator</h2>
+        <p class="section-subtitle">
+          Enter your weekly takeaway and disposable item habits in Singapore to estimate your annual single-use items and see a practical swap.
+        </p>
+      </div>
+
+      <div class="calc-grid">
+        <form class="card" onsubmit="calculateWaste(event)">
+          <div class="field-row">
+            <label for="takeaway-count">Takeaway meals / bubble tea / kopi per week</label>
+            <input type="number" id="takeaway-count" min="0" max="50" value="4" required />
+          </div>
+
+          <div class="field-row">
+            <label for="bag-count">Disposable plastic bags used per week</label>
+            <input type="number" id="bag-count" min="0" max="50" value="3" required />
+          </div>
+
+          <div class="field-row">
+            <label for="reusable-habit">Do you carry a reusable bottle or container?</label>
+            <select id="reusable-habit">
+              <option value="often">Yes, most days</option>
+              <option value="sometimes" selected>Sometimes</option>
+              <option value="rarely">Rarely</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">Calculate my waste</button>
+        </form>
+
+        <div class="card">
+          <h3 style="margin-bottom: 0.5rem;">Your Estimated Footprint</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Calculated from your weekly inputs (52 weeks per year).
+          </p>
+
+          <div class="result-box" id="waste-result-box">
+            <div class="result-metric" id="waste-annual-total">364 disposable items / year</div>
+            <p id="waste-tip" style="font-size: 0.92rem;">
+              Tip: Keeping a foldable tote and tumbler in your school or work bag cuts repeat single-use items right at the counter.
+            </p>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <a href="habits.html" class="btn-outline-navy">Next: Daily Habits →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>ReefPulse</strong> • Youth Web Project aligned with UN SDG 14 (Life Below Water).
+      </div>
+      <div>
+        Credits: Designed for young learners in Singapore (ages 11–25) • Typography: Plus Jakarta Sans &amp; Inter • Data placeholders marked <code>[Fact &amp; Source]</code>.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function calculateWaste(event) {
+      event.preventDefault();
+      const takeaway = Math.max(0, parseInt(document.getElementById('takeaway-count').value, 10) || 0);
+      const bags = Math.max(0, parseInt(document.getElementById('bag-count').value, 10) || 0);
+      const habit = document.getElementById('reusable-habit').value;
+
+      let habitMultiplier = 1;
+      let tipText = 'Try bringing a reusable bottle or container on school/work days to cut single-use items.';
+      if (habit === 'often') {
+        habitMultiplier = 0.7;
+        tipText = 'Great habit! Keeping a backup tote in your bag helps when spontaneous takeaways happen.';
+      } else if (habit === 'rarely') {
+        habitMultiplier = 1.25;
+        tipText = 'Start small: swap out one takeaway container or plastic bag a week using a reusable item.';
+      }
+
+      const annualItems = Math.round((takeaway + bags) * 52 * habitMultiplier);
+      document.getElementById('waste-annual-total').textContent = `${annualItems} disposable items / year`;
+      document.getElementById('waste-tip').textContent = tipText;
+    }
+  </script>
+</body>
+</html>
